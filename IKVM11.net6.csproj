@@ -1,10 +1,17 @@
 <Project Sdk="Microsoft.Build.NoTargets/3.7.56">
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFrameworks>net472;net6.0;net8.0</TargetFrameworks>
     <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageId>IKVM11</PackageId>
+    <Version>8.15.6-local.1</Version>
+    <PackageVersion>8.15.6-local.1</PackageVersion>
+    <Authors>Erik Repo;Jerome Haltom;Shad Storhaug</Authors>
+    <ProjectUrl>https://github.com/BiologyTools/ikvm</ProjectUrl>
+    <RepositoryUrl>https://github.com/BiologyTools/ikvm</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <Description>Java SE 11 Virtual Machine for .NET</Description>
+    <ReleaseNotes>Rebuilds the runtime and reference assemblies with Java nest metadata and the three-argument InnerClassAttribute constructor required by the Java 11 compiler.</ReleaseNotes>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.config</AllowedOutputExtensionsInPackageBuildOutputFolder>
     <NoWarn>NU5118</NoWarn>
@@ -12,6 +19,7 @@
     <PackIkvmJava>true</PackIkvmJava>
     <PackIkvmLibs>true</PackIkvmLibs>
     <PackIkvmDlls>true</PackIkvmDlls>
+    <IkvmSourceRoot>C:\Users\Erikr\Documents\GitHub\ikvm</IkvmSourceRoot>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,19 +27,116 @@
     <None Include="C:\Users\Erikr\Documents\GitHub\ikvm\LICENSE.md" Pack="true" PackagePath="." />
     <None Include="C:\Users\Erikr\Documents\GitHub\ikvm\README.md" Pack="true" PackagePath="." />
     <None Include="C:\Users\Erikr\Documents\GitHub\ikvm\ikvm.snk" Pack="true" PackagePath="." />
-    <None Include="C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Java.Extensions\bin\Release\net6.0\runtimes\win\lib\net6.0\IKVM.Java.dll" Pack="true" PackagePath="runtimes\win\lib\net6.0\IKVM.Java.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\bin\Release\net472\IKVM.CoreLib.dll" Pack="true" PackagePath="lib\net472\IKVM.CoreLib.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\bin\Release\net472\IKVM.CoreLib.dll.config" Pack="true" PackagePath="lib\net472\IKVM.CoreLib.dll.config" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\bin\Release\net472\IKVM.CoreLib.pdb" Pack="true" PackagePath="lib\net472\IKVM.CoreLib.pdb" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Runtime\bin\Release\net472\IKVM.Runtime.dll" Pack="true" PackagePath="lib\net472\IKVM.Runtime.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Runtime\bin\Release\net472\IKVM.Runtime.dll.config" Pack="true" PackagePath="lib\net472\IKVM.Runtime.dll.config" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Runtime\bin\Release\net472\IKVM.Runtime.pdb" Pack="true" PackagePath="lib\net472\IKVM.Runtime.pdb" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.win\bin\win\Release\net472\IKVM.Java.dll" Pack="true" PackagePath="lib\net472\IKVM.Java.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.win\bin\win\Release\net472\IKVM.Java.dll.config" Pack="true" PackagePath="lib\net472\IKVM.Java.dll.config" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.win\bin\win\Release\net472\IKVM.Java.pdb" Pack="true" PackagePath="lib\net472\IKVM.Java.pdb" />
+
+    <None Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\obj\Release\net6.0\ref\IKVM.CoreLib.dll" Pack="true" PackagePath="ref\net6.0\IKVM.CoreLib.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Runtime\obj\Release\net6.0\ref\IKVM.Runtime.dll" Pack="true" PackagePath="ref\net6.0\IKVM.Runtime.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Java\bin\ref\Release\net6.0\IKVM.Java.dll" Pack="true" PackagePath="ref\net6.0\IKVM.Java.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\obj\Release\net8.0\ref\IKVM.CoreLib.dll" Pack="true" PackagePath="ref\net8.0\IKVM.CoreLib.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Runtime\obj\Release\net8.0\ref\IKVM.Runtime.dll" Pack="true" PackagePath="ref\net8.0\IKVM.Runtime.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Java\bin\ref\Release\net8.0\IKVM.Java.dll" Pack="true" PackagePath="ref\net8.0\IKVM.Java.dll" />
+
+    <None Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\bin\Release\net6.0\IKVM.CoreLib.dll" Pack="true" PackagePath="runtimes\win\lib\net6.0\IKVM.CoreLib.dll;runtimes\linux\lib\net6.0\IKVM.CoreLib.dll;runtimes\osx\lib\net6.0\IKVM.CoreLib.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\bin\Release\net6.0\IKVM.CoreLib.pdb" Pack="true" PackagePath="runtimes\win\lib\net6.0\IKVM.CoreLib.pdb;runtimes\linux\lib\net6.0\IKVM.CoreLib.pdb;runtimes\osx\lib\net6.0\IKVM.CoreLib.pdb" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Runtime\bin\Release\net6.0\IKVM.Runtime.dll" Pack="true" PackagePath="runtimes\win\lib\net6.0\IKVM.Runtime.dll;runtimes\linux\lib\net6.0\IKVM.Runtime.dll;runtimes\osx\lib\net6.0\IKVM.Runtime.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Runtime\bin\Release\net6.0\IKVM.Runtime.pdb" Pack="true" PackagePath="runtimes\win\lib\net6.0\IKVM.Runtime.pdb;runtimes\linux\lib\net6.0\IKVM.Runtime.pdb;runtimes\osx\lib\net6.0\IKVM.Runtime.pdb" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.win\bin\win\Release\net6.0\IKVM.Java.dll" Pack="true" PackagePath="runtimes\win\lib\net6.0\IKVM.Java.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.win\bin\win\Release\net6.0\IKVM.Java.pdb" Pack="true" PackagePath="runtimes\win\lib\net6.0\IKVM.Java.pdb" />
+
+    <None Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\bin\Release\net8.0\IKVM.CoreLib.dll" Pack="true" PackagePath="runtimes\win\lib\net8.0\IKVM.CoreLib.dll;runtimes\linux\lib\net8.0\IKVM.CoreLib.dll;runtimes\osx\lib\net8.0\IKVM.CoreLib.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\bin\Release\net8.0\IKVM.CoreLib.pdb" Pack="true" PackagePath="runtimes\win\lib\net8.0\IKVM.CoreLib.pdb;runtimes\linux\lib\net8.0\IKVM.CoreLib.pdb;runtimes\osx\lib\net8.0\IKVM.CoreLib.pdb" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Runtime\bin\Release\net8.0\IKVM.Runtime.dll" Pack="true" PackagePath="runtimes\win\lib\net8.0\IKVM.Runtime.dll;runtimes\linux\lib\net8.0\IKVM.Runtime.dll;runtimes\osx\lib\net8.0\IKVM.Runtime.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Runtime\bin\Release\net8.0\IKVM.Runtime.pdb" Pack="true" PackagePath="runtimes\win\lib\net8.0\IKVM.Runtime.pdb;runtimes\linux\lib\net8.0\IKVM.Runtime.pdb;runtimes\osx\lib\net8.0\IKVM.Runtime.pdb" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.win\bin\win\Release\net8.0\IKVM.Java.dll" Pack="true" PackagePath="runtimes\win\lib\net8.0\IKVM.Java.dll" />
+    <None Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.win\bin\win\Release\net8.0\IKVM.Java.pdb" Pack="true" PackagePath="runtimes\win\lib\net8.0\IKVM.Java.pdb" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.MSBuild\IKVM.MSBuild.msbuildproj" SetTargetFramework="TargetFramework=$(TargetFramework)" SkipGetTargetFrameworkProperties="true">
-      <ReferenceOutputAssembly>true</ReferenceOutputAssembly>
-      <Version>[$(PackageVersion)]</Version>
-    </ProjectReference>
-    <ProjectReference Include="C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Image\IKVM.Image.csproj" SetTargetFramework="TargetFramework=$(TargetFramework)" SkipGetTargetFrameworkProperties="true">
-      <ReferenceOutputAssembly>true</ReferenceOutputAssembly>
-      <Version>[$(PackageVersion)]</Version>
-    </ProjectReference>
+    <PackageReference Include="IKVM.MSBuild" Version="[8.15.1]" />
+    <PackageReference Include="IKVM.Image" Version="[8.15.1]" />
+    <!-- IKVM 8.15.1 did not publish an osx-x64 image. Its JNI ABI is unchanged
+         from 8.15.0, whose runtime-only package supplies the required dylibs. -->
+    <PackageReference Include="IKVM.Image.runtime.osx-x64" Version="[8.15.0]" IncludeAssets="all" PrivateAssets="none" />
+    <PackageReference Include="IKVM.ByteCode" Version="9.3.13" />
+    <PackageReference Include="System.Collections.Immutable" Version="8.0.0" />
+    <PackageReference Include="System.Memory" Version="4.6.3" />
+    <PackageReference Include="System.Reflection.Metadata" Version="8.0.1" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="6.0.1" Condition="'$(TargetFramework)' == 'net6.0'" />
+    <PackageReference Include="System.Data.Odbc" Version="6.0.0" Condition="'$(TargetFramework)' == 'net6.0'" />
+    <PackageReference Include="Microsoft.Extensions.DependencyModel" Version="8.0.2" Condition="'$(TargetFramework)' == 'net8.0'" />
+    <PackageReference Include="System.Data.Odbc" Version="8.0.0" Condition="'$(TargetFramework)' == 'net8.0'" />
+    <PackageReference Include="System.Buffers" Version="4.6.1" Condition="'$(TargetFramework)' == 'net472'" />
+    <PackageReference Include="System.IO.Compression" Version="4.3.0" Condition="'$(TargetFramework)' == 'net472'" />
+    <PackageReference Include="System.IO.Compression.ZipFile" Version="4.3.0" Condition="'$(TargetFramework)' == 'net472'" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" Condition="'$(TargetFramework)' == 'net472'" />
+    <PackageReference Include="System.Runtime.InteropServices.RuntimeInformation" Version="4.3.0" Condition="'$(TargetFramework)' == 'net472'" />
+    <PackageReference Include="System.ValueTuple" Version="4.5.0" Condition="'$(TargetFramework)' == 'net472'" />
   </ItemGroup>
+
+  <!-- The importer uses runtime attributes from these assemblies, so packaging stale
+       outputs can crash compilation even when the importer itself is up to date. -->
+  <Target Name="BuildManagedIkvmRuntime" BeforeTargets="ValidateIkvmPackageArtifacts">
+    <ItemGroup>
+      <_IkvmRuntimeTargetFramework Include="net472;net6.0;net8.0" />
+    </ItemGroup>
+    <MSBuild Projects="$(IkvmSourceRoot)\src\IKVM.Runtime\IKVM.Runtime.csproj"
+             Targets="Build"
+             Properties="Configuration=Release;TargetFramework=%(_IkvmRuntimeTargetFramework.Identity);BuildProjectReferences=false" />
+  </Target>
+
+  <Target Name="BuildAndPackMacOsJavaRuntime" BeforeTargets="ValidateIkvmPackageArtifacts">
+    <MSBuild Projects="C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Java.runtime.osx\IKVM.Java.runtime.osx.ikvmproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);TargetFramework=net6.0;IkvmBuildJavaOsxRuntime=true"
+             Condition="!Exists('C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Java.runtime.osx\obj\osx\$(Configuration)\net6.0\IKVM.Java.dll')" />
+    <MSBuild Projects="C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Java.runtime.osx\IKVM.Java.runtime.osx.ikvmproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);TargetFramework=net8.0;IkvmBuildJavaOsxRuntime=true"
+             Condition="!Exists('C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Java.runtime.osx\obj\osx\$(Configuration)\net8.0\IKVM.Java.dll')" />
+    <ItemGroup>
+      <_PackageFiles Include="C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Java.runtime.osx\obj\osx\$(Configuration)\net6.0\IKVM.Java.dll"
+                     PackagePath="runtimes\osx\lib\net6.0\IKVM.Java.dll" />
+      <_PackageFiles Include="C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Java.runtime.osx\obj\osx\$(Configuration)\net6.0\IKVM.Java.pdb"
+                     PackagePath="runtimes\osx\lib\net6.0\IKVM.Java.pdb" />
+      <_PackageFiles Include="C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Java.runtime.osx\obj\osx\$(Configuration)\net8.0\IKVM.Java.dll"
+                     PackagePath="runtimes\osx\lib\net8.0\IKVM.Java.dll" />
+      <_PackageFiles Include="C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Java.runtime.osx\obj\osx\$(Configuration)\net8.0\IKVM.Java.pdb"
+                     PackagePath="runtimes\osx\lib\net8.0\IKVM.Java.pdb" />
+    </ItemGroup>
+    <Error Condition="!Exists('C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Java.runtime.osx\obj\osx\$(Configuration)\net6.0\IKVM.Java.dll')"
+           Text="The net6.0 macOS IKVM.Java runtime was not generated." />
+    <Error Condition="!Exists('C:\Users\Erikr\Documents\GitHub\ikvm\src\IKVM.Java.runtime.osx\obj\osx\$(Configuration)\net8.0\IKVM.Java.dll')"
+           Text="The net8.0 macOS IKVM.Java runtime was not generated." />
+  </Target>
+
+  <Target Name="ValidateIkvmPackageArtifacts" BeforeTargets="_GetPackageFiles">
+    <ItemGroup>
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\bin\Release\net472\IKVM.CoreLib.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.Runtime\bin\Release\net472\IKVM.Runtime.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.win\bin\win\Release\net472\IKVM.Java.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\obj\Release\net6.0\ref\IKVM.CoreLib.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.Runtime\obj\Release\net6.0\ref\IKVM.Runtime.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.Java\bin\ref\Release\net6.0\IKVM.Java.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.CoreLib\obj\Release\net8.0\ref\IKVM.CoreLib.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.Runtime\obj\Release\net8.0\ref\IKVM.Runtime.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.Java\bin\ref\Release\net8.0\IKVM.Java.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.win\bin\win\Release\net6.0\IKVM.Java.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.win\bin\win\Release\net8.0\IKVM.Java.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.osx\obj\osx\$(Configuration)\net6.0\IKVM.Java.dll" />
+      <_RequiredIkvmPackageArtifact Include="$(IkvmSourceRoot)\src\IKVM.Java.runtime.osx\obj\osx\$(Configuration)\net8.0\IKVM.Java.dll" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(_RequiredIkvmPackageArtifact.Identity)')"
+           Text="Required IKVM package artifact is missing: %(_RequiredIkvmPackageArtifact.Identity)" />
+  </Target>
 
   <Target Name="MakeGeneratedPropsFile" Outputs="$(IntermediateOutputPath)generated.props" BeforeTargets="_GetPackageFiles">
     <ItemGroup>
@@ -43,6 +148,4 @@
     </ItemGroup>
   </Target>
 
-  <Import Project="C:\Users\Erikr\Documents\GitHub\ikvm\IKVM.deps.targets" />
-  <Import Project="C:\Users\Erikr\Documents\GitHub\ikvm\IKVM.refs.targets" />
 </Project>

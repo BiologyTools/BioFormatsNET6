@@ -6,13 +6,13 @@
 		<Nullable>enable</Nullable>
 		<PackageLicenseExpression>GPL-2.0-only</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
-		<Description>Bioformats 9.0.0-rc2 Built with IKVM11 for .NET6 x64, Arm64.</Description>
-		<PackageReleaseNotes>Bioformats 9.0.0-rc2 update.</PackageReleaseNotes>
+		<Description>Bio-Formats 9.0.0 Built with IKVM11 for .NET6 x64, Arm64.</Description>
+		<PackageReleaseNotes>Bio-Formats 9.0.0 release with IKVM11.</PackageReleaseNotes>
 		<PackageReadmeFile>Readme.md</PackageReadmeFile>
 		<RepositoryType></RepositoryType>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-		<Version>9.0.0-rc2</Version>
-		<PackageVersion>9.0.0-rc2</PackageVersion>
+		<Version>9.0.0</Version>
+		<PackageVersion>9.0.0</PackageVersion>
 		<PackageProjectUrl>https://github.com/BiologyTools/BioFormatsNET6</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/ome/bioformats</RepositoryUrl>
 		<PackageTags>bio-formats; ome; omero;</PackageTags>
@@ -21,6 +21,7 @@
 		<TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeIkvmReferencesInPackage</TargetsForTfmSpecificBuildOutput>
 		<Java11IkvmCompilerToolPath Condition="'$(Java11IkvmCompilerToolPath)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\ikvm\src\ikvmc\bin\$(Configuration)\net10.0\win-x64\'))</Java11IkvmCompilerToolPath>
 		<IkvmCacheDir Condition="'$(IkvmCacheDir)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)$(Configuration)\$(TargetFramework)\ikvm\cache\java11\'))</IkvmCacheDir>
+		<RestoreAdditionalProjectSources Condition="Exists('$(MSBuildProjectDirectory)\artifacts\packages')">$(RestoreAdditionalProjectSources);$(MSBuildProjectDirectory)\artifacts\packages</RestoreAdditionalProjectSources>
 	</PropertyGroup>
 	<ItemGroup>
 		<IkvmReference Include="bioformats_package.jar">
@@ -35,23 +36,16 @@
 		<IkvmReference Include="google-collect-1.0.jar" />
 	</ItemGroup>
 	<ItemGroup>
-		<Content Include="bioformats_package.dll">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-			<Pack>false</Pack>
-		</Content>
-		<Content Include="google.collect.dll">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-			<Pack>false</Pack>
-		</Content>
-	</ItemGroup>
-	<ItemGroup>
 		<Content Include="Readme.md">
 			<Pack>True</Pack>
 			<PackagePath>\</PackagePath>
 		</Content>
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="IKVM11" Version="8.15.1" />
+		<PackageReference Include="IKVM11" Version="8.15.6-local.1" />
+		<!-- IKVM11 8.15.4 permits older packages whose tasks do not support these targets. -->
+		<PackageReference Include="IKVM.MSBuild" Version="[8.15.1]" />
+		<PackageReference Include="IKVM.Image" Version="[8.15.1]" />
 	</ItemGroup>
 	<Target Name="UseJava11IkvmCompiler" BeforeTargets="_CompileIkvmReferences">
 		<Error Text="The Java 11 IKVM compiler was not found at '$(Java11IkvmCompilerToolPath)'. Build the sibling ikvm repository or set Java11IkvmCompilerToolPath to the directory containing ikvmc.exe." Condition="!Exists('$(Java11IkvmCompilerToolPath)ikvmc.exe')" />
