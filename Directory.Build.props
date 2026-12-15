@@ -1,0 +1,8 @@
+<Project>
+  <!-- The packaging project and BioFormats project share a directory, but must
+       not overwrite each other's NuGet restore assets. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'IKVM11.net6'">
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)obj\IKVM11\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+</Project>

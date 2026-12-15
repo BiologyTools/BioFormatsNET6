@@ -4,14 +4,14 @@
     <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageId>IKVM11</PackageId>
-    <Version>8.15.6-local.1</Version>
-    <PackageVersion>8.15.6-local.1</PackageVersion>
+    <Version>8.15.6</Version>
+    <PackageVersion>8.15.6</PackageVersion>
     <Authors>Erik Repo;Jerome Haltom;Shad Storhaug</Authors>
-    <ProjectUrl>https://github.com/BiologyTools/ikvm</ProjectUrl>
+    <PackageProjectUrl>https://github.com/BiologyTools/ikvm</PackageProjectUrl>
     <RepositoryUrl>https://github.com/BiologyTools/ikvm</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <Description>Java SE 11 Virtual Machine for .NET</Description>
-    <ReleaseNotes>Rebuilds the runtime and reference assemblies with Java nest metadata and the three-argument InnerClassAttribute constructor required by the Java 11 compiler.</ReleaseNotes>
+    <PackageReleaseNotes>Rebuilds the runtime and reference assemblies with Java nest metadata and the three-argument InnerClassAttribute constructor required by the Java 11 compiler. Uses published IKVM.MSBuild and IKVM.Image 8.15.0 dependencies.</PackageReleaseNotes>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <AllowedOutputExtensionsInPackageBuildOutputFolder>$(AllowedOutputExtensionsInPackageBuildOutputFolder);.config</AllowedOutputExtensionsInPackageBuildOutputFolder>
     <NoWarn>NU5118</NoWarn>
@@ -60,11 +60,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="IKVM.MSBuild" Version="[8.15.1]" />
-    <PackageReference Include="IKVM.Image" Version="[8.15.1]" />
-    <!-- IKVM 8.15.1 did not publish an osx-x64 image. Its JNI ABI is unchanged
-         from 8.15.0, whose runtime-only package supplies the required dylibs. -->
-    <PackageReference Include="IKVM.Image.runtime.osx-x64" Version="[8.15.0]" IncludeAssets="all" PrivateAssets="none" />
+    <!-- These versions are published on NuGet.org; 8.15.1 existed only in a local feed. -->
+    <PackageReference Include="IKVM.MSBuild" Version="[8.15.0]" />
+    <PackageReference Include="IKVM.Image" Version="[8.15.0]" />
     <PackageReference Include="IKVM.ByteCode" Version="9.3.13" />
     <PackageReference Include="System.Collections.Immutable" Version="8.0.0" />
     <PackageReference Include="System.Memory" Version="4.6.3" />
@@ -90,6 +88,7 @@
     </ItemGroup>
     <MSBuild Projects="$(IkvmSourceRoot)\src\IKVM.Runtime\IKVM.Runtime.csproj"
              Targets="Build"
+             RemoveProperties="NoBuild;NuspecFile"
              Properties="Configuration=Release;TargetFramework=%(_IkvmRuntimeTargetFramework.Identity);BuildProjectReferences=false" />
   </Target>
 
